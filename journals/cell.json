@@ -2,7 +2,7 @@
  "format": 1,
  "id": "cell",
  "name": "Cell",
- "version": "1.1.0",
+ "version": "1.1.1",
  "kind": "journal",
  "publisher": "Cell Press",
  "issn": {
@@ -64,7 +64,7 @@
   "evidence": [
    "(supplementary ranges as the main ones, \"Figures S3B–S3D\": 25 of 31 Cell articles with ranges,",
    "Dec 2025–Oct 2026; the four newest, Oct 2026, wrote \"S4A–C\" and \"1B–D\": to revisit if more do.",
-   "Kept: Matthew's decision, 2026-11-16)",
+   "Kept: house choice, 2026-11-16)",
    "Figures 1B–1D"
   ]
  },
@@ -173,7 +173,10 @@
    "h": "h",
    "s": "s",
    "L": "L"
-  }
+  },
+  "evidence": [
+   "(ordinals: not settled, so raised, the default: its print mixes them, raised 205 vs on the line 166, at most 3 a article, in 162 articles, 2026-11-22; its author pages don't say)"
+  ]
  },
  "house_style_from": {
   "p": "print",

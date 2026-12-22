@@ -2,7 +2,7 @@
  "format": 1,
  "id": "new_phytologist",
  "name": "New Phytologist",
- "version": "1.1.1",
+ "version": "1.1.2",
  "kind": "journal",
  "publisher": "Wiley",
  "issn": {
@@ -194,7 +194,10 @@
    "mL": "ml",
    "uL": "μl"
   },
-  "small": "words"
+  "small": "words",
+  "evidence": [
+   "(ordinals: not settled, so raised, the default: its print mixes them, raised 136 vs on the line 52, at most 3 a article, in 79 articles, 2026-11-22; its author pages don't say)"
+  ]
  },
  "house_style_from": {
   "p": "print",
@@ -341,8 +344,8 @@
    "references": null,
    "keywords": 8
   },
-  "counts": "Word counts are given for the main sections (Introduction, Materials and Methods, Results, Discussion) on the first page. prose warns above 6,500 words (Matthew's decision, 2026-11-16, after the New Phytologist Foundation's '6500 words'); Full papers 'are usually in the region of 6,500–7,500 words with 6–8 display items and a 200-word bulleted summary' (author guidelines, read in a browser 2026-11-16).",
-  "notes": "Author guidelines (read in a browser 2026-11-16): title '~130 characters including spaces'; Summary 'must not exceed 200 words', four bullet points; 'Five to eight key words'; Full papers usually 6,500–7,500 words with 6–8 display items (display_items is the upper end); the Discussion no more than 30% of the total word count. The Foundation's call for papers (https://newphytologist.org/news/view/343, read 2026-11-13) says 'The word limit for research manuscripts is 6500 words', kept as main_text_words (Matthew's decision, 2026-11-16), with the usual 6,500–7,500 in the warning's note.",
+  "counts": "Word counts are given for the main sections (Introduction, Materials and Methods, Results, Discussion) on the first page. prose warns above 6,500 words (decided 2026-11-16, after the New Phytologist Foundation's '6500 words'); Full papers 'are usually in the region of 6,500–7,500 words with 6–8 display items and a 200-word bulleted summary' (author guidelines, read in a browser 2026-11-16).",
+  "notes": "Author guidelines (read in a browser 2026-11-16): title '~130 characters including spaces'; Summary 'must not exceed 200 words', four bullet points; 'Five to eight key words'; Full papers usually 6,500–7,500 words with 6–8 display items (display_items is the upper end); the Discussion no more than 30% of the total word count. The Foundation's call for papers (https://newphytologist.org/news/view/343, read 2026-11-13) says 'The word limit for research manuscripts is 6500 words', kept as main_text_words (decided 2026-11-16), with the usual 6,500–7,500 in the warning's note.",
   "unverified": null,
   "count": {
    "abstract": false,
@@ -1061,7 +1064,7 @@
    }
   },
   "differs_from_prose": [
-   "Length: the author guidelines say Full Papers are 'usually in the region of 6,500–7,500 words'; the New Phytologist Foundation's call for papers says 'The word limit for research manuscripts is 6500 words'. Decided (Matthew, 2026-11-16): prose warns above 6,500, and the warning says 6,500–7,500 is usual (journal_limits.json limit_notes)."
+   "Length: the author guidelines say Full Papers are 'usually in the region of 6,500–7,500 words'; the New Phytologist Foundation's call for papers says 'The word limit for research manuscripts is 6500 words'. Decided (2026-11-16): prose warns above 6,500, and the warning says 6,500–7,500 is usual (journal_limits.json limit_notes)."
   ],
   "unconfirmed": []
  }

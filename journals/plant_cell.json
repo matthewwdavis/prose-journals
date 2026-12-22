@@ -2,7 +2,7 @@
  "format": 1,
  "id": "plant_cell",
  "name": "Plant Cell",
- "version": "1.1.0",
+ "version": "1.2.0",
  "kind": "journal",
  "publisher": "Oxford University Press",
  "issn": {
@@ -89,7 +89,7 @@
   "evidence": [
    "Figure 1 Title. a) …",
    "(measured 2026-11-16: bold \"Figure 1\" with no full stop, regular title: PMC13291814 p. 3,",
-   "PMC13353863 p. 3, PMC13411792 p. 3, PMC13439946 p. 3, PMC13585480 p. 2. Its tables print both \"Table 1\" and \"Table 1.\": left as its figure legends, Matthew's decision 2026-11-16)",
+   "PMC13353863 p. 3, PMC13411792 p. 3, PMC13439946 p. 3, PMC13585480 p. 2. Its tables print both \"Table 1\" and \"Table 1.\": left as its figure legends, decided 2026-11-16)",
    "PMC13647274, PMC13674110"
   ]
  },
@@ -179,7 +179,11 @@
    "mL": "mL",
    "uL": "µL",
    "L": "L"
-  }
+  },
+  "ordinal": "line",
+  "evidence": [
+   "(ordinals: on the line, \"21st\": its print, PMC JATS body text of typeset open-access articles, 2026-11-22: raised 1 vs on the line 120, at most 3 a article, in 55 articles; e.g. PMC13787450, PMC11062435; its author pages don't say)"
+  ]
  },
  "house_style_from": {
   "p": "print",
@@ -188,7 +192,8 @@
   "thousands": "print",
   "percent": "print",
   "celsius": "print",
-  "units": "print"
+  "units": "print",
+  "ordinal": "print"
  },
  "abbreviations": {
   "abstract": "none",

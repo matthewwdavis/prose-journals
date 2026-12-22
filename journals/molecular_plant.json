@@ -2,7 +2,7 @@
  "format": 1,
  "id": "molecular_plant",
  "name": "Molecular Plant",
- "version": "1.1.0",
+ "version": "1.2.0",
  "kind": "journal",
  "publisher": "Cell Press",
  "issn": {
@@ -68,7 +68,7 @@
   "evidence": [
    "Figures 1A and 1B; Figure 1A–1E",
    "(Cell Press's supplemental information guidelines, to which its author page refers, and its own \"See also Figure S1.\": \"Figure S1, Table S1 ... (not 'Supplemental Figure 1')\", browser",
-   "2026-11-16; its print has \"Supplemental Figure 1\", which its copyeditors set. Kept: Matthew's decision, 2026-11-16)"
+   "2026-11-16; its print has \"Supplemental Figure 1\", which its copyeditors set. Kept: house choice, 2026-11-16)"
   ]
  },
  "legends": {
@@ -173,7 +173,11 @@
    "s": "s",
    "mL": "ml",
    "uL": "μl"
-  }
+  },
+  "ordinal": "line",
+  "evidence": [
+   "(ordinals: on the line, \"21st\": its print, PMC JATS body text of typeset open-access articles, 2026-11-22: raised 0 vs on the line 22, at most 3 a article, in 8 articles; e.g. PMC13448761, PMC8837274; its author pages don't say; few articles)"
+  ]
  },
  "house_style_from": {
   "p": "print",
@@ -184,7 +188,8 @@
   "percent": "print",
   "celsius": "print",
   "latin": "print",
-  "units": "print"
+  "units": "print",
+  "ordinal": "print"
  },
  "abbreviations": {
   "legends": true

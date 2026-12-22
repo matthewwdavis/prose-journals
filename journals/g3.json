@@ -2,7 +2,7 @@
  "format": 1,
  "id": "g3",
  "name": "G3",
- "version": "1.1.0",
+ "version": "1.2.0",
  "kind": "journal",
  "publisher": "Genetics Society of America",
  "issn": {
@@ -169,7 +169,11 @@
    "h": "h",
    "s": "s",
    "uL": "µL"
-  }
+  },
+  "ordinal": "line",
+  "evidence": [
+   "(ordinals: on the line, \"21st\": its print, PMC JATS body text of typeset open-access articles, 2026-11-22: raised 0 vs on the line 123, at most 3 a article, in 70 articles; e.g. PMC13535436, PMC12239609; its author pages don't say)"
+  ]
  },
  "house_style_from": {
   "p": "print",
@@ -181,7 +185,8 @@
   "percent": "stated",
   "celsius": "print",
   "latin": "print",
-  "units": "print"
+  "units": "print",
+  "ordinal": "print"
  },
  "abbreviations": {
   "abstract": "none"
@@ -915,7 +920,7 @@
    }
   },
   "differs_from_prose": [
-   "Conflict of interest: the author guidelines say 'You may need to include a \"conflict of interest\" section'; GSA's official G3 template asks every paper to 'either state that you have no conflicts of interest, or list relevant information'. Decided (Matthew, 2026-11-16): always included, required (the template)."
+   "Conflict of interest: the author guidelines say 'You may need to include a \"conflict of interest\" section'; GSA's official G3 template asks every paper to 'either state that you have no conflicts of interest, or list relevant information'. Decided (2026-11-16): always included, required (the template)."
   ],
   "unconfirmed": []
  }

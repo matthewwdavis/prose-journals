@@ -2,7 +2,7 @@
  "format": 1,
  "id": "genome_research",
  "name": "Genome Research",
- "version": "1.1.0",
+ "version": "1.2.0",
  "kind": "journal",
  "publisher": "Cold Spring Harbor Laboratory Press",
  "issn": {
@@ -192,7 +192,11 @@
   "units": {
    "h": "h",
    "uL": "µL"
-  }
+  },
+  "ordinal": "line",
+  "evidence": [
+   "(ordinals: on the line, \"21st\": its print, PMC JATS body text of typeset open-access articles, 2026-11-22: raised 7 vs on the line 86, at most 3 a article, in 46 articles; e.g. PMC12129019, PMC10760453; its author pages don't say)"
+  ]
  },
  "house_style_from": {
   "p": "print",
@@ -204,7 +208,8 @@
   "percent": "print",
   "celsius": "print",
   "latin": "print",
-  "units": "print"
+  "units": "print",
+  "ordinal": "print"
  },
  "abbreviations": {},
  "cover_letter": {

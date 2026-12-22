@@ -2,7 +2,7 @@
  "format": 1,
  "id": "pnas",
  "name": "PNAS",
- "version": "1.1.0",
+ "version": "1.2.0",
  "kind": "journal",
  "publisher": "National Academy of Sciences",
  "issn": {
@@ -173,7 +173,11 @@
    "s": "s",
    "uL": "µL",
    "L": "L"
-  }
+  },
+  "ordinal": "line",
+  "evidence": [
+   "(ordinals: on the line, \"21st\": its print, PMC JATS body text of typeset open-access articles, 2026-11-22: raised 0 vs on the line 141, at most 3 a article, in 72 articles; e.g. PMC13079921, PMC13187800; its author pages don't say)"
+  ]
  },
  "house_style_from": {
   "p": "print",
@@ -183,7 +187,8 @@
   "percent": "print",
   "celsius": "print",
   "latin": "print",
-  "units": "print"
+  "units": "print",
+  "ordinal": "print"
  },
  "abbreviations": {},
  "table_notes": {

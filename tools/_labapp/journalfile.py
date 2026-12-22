@@ -397,7 +397,7 @@ def figure_entry(journal: dict) -> dict | None:
     for k in RULE_KEYS:
         if k in fig:
             out[k] = copy.deepcopy(fig[k])
-    out["publisher"] = journal.get("group") or journal.get("publisher") or "My journals"   # (the group both apps list it under)
+    out["publisher"] = journal.get("group") or journal.get("publisher") or "My journals"   # (the group both apps list it under)   # i18n-ignore (a group name kept in the file)
     return out
 
 
@@ -443,7 +443,7 @@ def starter(style: dict, today: str | None = None) -> dict:
         j["guidelines"] = guide
     if home:
         j["homepage"] = home
-    j["verified"] = {"status": "unverified", "note": "Started from its reference style: only the name, ISSNs, links and "
+    j["verified"] = {"status": "unverified", "note": "Started from its reference style: only the name, ISSNs, links and "   # i18n-ignore (written into the journal file)
                      "reference style come from there. Check the rest against the journal's author guidelines."}
     j["captions"] = {"label": "Figure"}
     ref: dict = {"csl": name or None}
@@ -454,7 +454,7 @@ def starter(style: dict, today: str | None = None) -> dict:
                        + f", read {today or datetime.date.today().isoformat()}.")
     j["references"] = ref
     if where:
-        j["sources"] = [{"url": where, "what": "Its reference style (Citation Style Language): name, ISSNs, links and how it cites."}]
+        j["sources"] = [{"url": where, "what": "Its reference style (Citation Style Language): name, ISSNs, links and how it cites."}]   # i18n-ignore (written into the journal file)
     return check(j, title)
 
 
@@ -468,7 +468,7 @@ def from_csl(csl_text: str, csl_name: str | None = None) -> dict:
 
 # Older entries and files -----------------------------------------------------------------------------
 
-LEGACY_FORM = {"paper": "a4", "margin_mm": 25.0, "font": "Times New Roman", "size_pt": 12.0, "line_spacing": 1.0, "columns": 1,
+LEGACY_FORM = {"paper": "a4", "margin_mm": 25.0, "font": "Times New Roman", "size_pt": 12.0, "line_spacing": 1.0, "columns": 1,   # i18n-ignore (a font's name)
                "label": "Figure", "bar": False, "csl": {"name": "nature"}, "sections": [], "numbered_headings": False,
                "limits": {}, "latex": None}
 
@@ -598,7 +598,7 @@ def form_of(journal: dict) -> dict:
     cls = lx.get("class")
     return {
         "paper": j["page"]["paper"], "margin_mm": float(j["page"].get("margin_mm", 25.0)),
-        "font": normal.get("font", "Times New Roman"), "size_pt": float(normal.get("size", 12.0)),
+        "font": normal.get("font", "Times New Roman"), "size_pt": float(normal.get("size", 12.0)),   # i18n-ignore (a font's name)
         "line_spacing": round(1 + (lead - 0.65) / 0.6, 2) if lead else 1.0,
         "columns": 2 if lx.get("columns") == 2 else 1,
         "label": j["captions"]["label"], "bar": bool(j["captions"]["bar"]),
@@ -620,7 +620,7 @@ def from_legacy(entry: dict) -> dict:
     ident = str(entry.get("id") or "")
     if not re.fullmatch(r"[a-z0-9_]{1,40}", ident):
         ident = slug(name)
-    j: dict = {"format": FORMAT, "id": ident, "name": name, "version": "1.0.0", "kind": "journal", "publisher": "My journals",
+    j: dict = {"format": FORMAT, "id": ident, "name": name, "version": "1.0.0", "kind": "journal", "publisher": "My journals",   # i18n-ignore (a group name kept in the file)
                "verified": {"status": "unverified"}}
     fig = {"depth_mm": entry.get("depth_mm"), "types": copy.deepcopy(entry.get("types") or []),
            "note": str(entry.get("note") or ""), "source": str(entry.get("source") or "added by you")}
@@ -683,7 +683,7 @@ def dumps(journal: dict) -> str:
 
 def main(argv: list[str] | None = None) -> int:
     import argparse
-    ap = argparse.ArgumentParser(prog="python -m labapp.journalfile", description="Check or upgrade journal files.")
+    ap = argparse.ArgumentParser(prog="python -m labapp.journalfile", description="Check or upgrade journal files.")   # i18n-ignore (a terminal tool)
     sub = ap.add_subparsers(dest="cmd", required=True)
     v = sub.add_parser("validate", help="say what's wrong with each journal file")
     v.add_argument("paths", nargs="+", metavar="FILE")

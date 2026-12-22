@@ -9,7 +9,7 @@ Every file in the folder whose "kind" is "journal" is copied to journals/<id>.js
 built-in files (General, Cover Letter, the UC Davis dissertation, the in-house bioRxiv template)
 stay built into the apps. On the way in, the library's rules (CONTRIBUTING.md) are applied:
 
-- verified.status is "verified" (they are Matthew's, checked against each journal's guidelines);
+- verified.status is "verified" (the apps' own, checked against each journal's guidelines);
 - references.csl_text is dropped when references.csl names a style in the CSL repository;
 - nothing but the journal file is copied: never a publisher's files (latex.files lists names only).
 

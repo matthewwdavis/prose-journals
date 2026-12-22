@@ -58,6 +58,20 @@ import urllib.request
 
 from . import journalfile
 
+try:
+    from . import kept as _kept
+except ImportError:   # (a copy limited to the journal modules, tools/vendor.py --only journal: files moved as they are)
+    _kept = None
+
+try:
+    from .i18n import N_, _
+except ImportError:   # (a copy limited to the journal modules, tools/vendor.py --only journal: English)
+    def N_(english: str) -> str:
+        return english
+
+    def _(english: str, ctx: str | None = None, **values) -> str:
+        return english.format(**values) if values else english
+
 DEFAULT_SOURCE = "github:matthewwdavis/prose-journals@main"   # the public library: its main branch
 SNAPSHOT = os.path.join(journalfile.BUILTIN_DIR, "library_index.json")   # the library's list when the app was made
 READ_THROUGH_GH = False  # True: a GitHub library is read through gh first (for a private one); False: from
@@ -106,11 +120,11 @@ def kind_of(source: str) -> str:
     if s.startswith("https://"):
         return "web"
     if s.startswith("http://"):
-        raise LibraryError("A library on the web needs a secure address (https://).")
+        raise LibraryError(_("A library on the web needs a secure address (https://)."))
     if s.startswith("file://"):
         return "folder"
     if not s:
-        raise LibraryError("No library is set: choose one in Settings.")
+        raise LibraryError(_("No library is set: choose one in Settings."))
     return "folder"
 
 
@@ -124,15 +138,15 @@ def folder_of(source: str) -> str:
 def github_of(source: str) -> tuple[str, str | None]:
     """("owner/repository", the branch or None for the default one) of a github: library."""
     s = source.strip()[7:].strip().strip("/")
-    repo, _, ref = s.partition("@")
+    repo, _sep, ref = s.partition("@")
     return repo.strip("/"), (ref.strip() or None)
 
 
 def describe(source: str) -> str:
     k = kind_of(source)
     if k == "github":
-        return f"the GitHub repository {github_of(source)[0]}"
-    return source if k == "web" else f"the folder {folder_of(source)}"
+        return _("the GitHub repository {name}", name=github_of(source)[0])
+    return source if k == "web" else _("the folder {path}", path=folder_of(source))
 
 
 # GitHub, through gh ------------------------------------------------------------------------------------
@@ -160,27 +174,27 @@ def gh_api(args: list[str], stdin: str | None = None) -> dict | list:
     reached; LibraryError, in words, for the rest."""
     gh = gh_path()
     if not gh:
-        raise LibraryError("This library is a GitHub repository, read with GitHub's tool “gh”, which isn't installed here. "
-                           "Install it (cli.github.com) and sign in with “gh auth login”, or set a folder as the library in Settings.")
+        raise LibraryError(_("This library is a GitHub repository, read with GitHub's tool “gh”, which isn't installed here. "
+                             "Install it (cli.github.com) and sign in with “gh auth login”, or set a folder as the library in Settings."))
     hidden = {"creationflags": subprocess.CREATE_NO_WINDOW} if os.name == "nt" else {}
     try:
         out = subprocess.run([gh, "api", *args], input=stdin, capture_output=True, text=True, timeout=60, **hidden)
     except subprocess.TimeoutExpired:
-        raise OfflineError("GitHub didn't answer in time.") from None
+        raise OfflineError(_("GitHub didn't answer in time.")) from None
     except OSError as exc:
-        raise LibraryError(f"GitHub's tool couldn't be run ({exc}).") from None
+        raise LibraryError(_("GitHub's tool couldn't be run ({why}).", why=str(exc))) from None
     if out.returncode != 0:
         err = (out.stderr or out.stdout).strip()
         low = err.lower()
         if "404" in err or "not found" in low:
             raise FileNotFoundError(err)
         if any(w in low for w in _OFFLINE_WORDS):
-            raise OfflineError("GitHub can't be reached: is this computer online?")
+            raise OfflineError(_("GitHub can't be reached: is this computer online?"))
         if "401" in err or "gh auth login" in low or "authentication" in low:
-            raise LibraryError("GitHub's tool isn't signed in: run “gh auth login” in a terminal.")
+            raise LibraryError(_("GitHub's tool isn't signed in: run “gh auth login” in a terminal."))
         if "403" in err:
-            raise LibraryError("Your GitHub account can't change this library; ask its owner for access.")
-        raise LibraryError(f"GitHub said: {err[:300]}")
+            raise LibraryError(_("Your GitHub account can't change this library; ask its owner for access."))
+        raise LibraryError(_("GitHub said: {said}", said=err[:300]))
     try:
         return json.loads(out.stdout or "{}")
     except ValueError:
@@ -194,7 +208,7 @@ def safe(rel: str) -> str:
     rel = str(rel or "")
     parts = rel.replace("\\", "/").split("/")
     if not rel or any(p in ("", ".", "..") or p.startswith(".") for p in parts) or len(rel) > 200 or ":" in rel:
-        raise LibraryError("The library lists a file the app won't read.")
+        raise LibraryError(_("The library lists a file the app won't read."))
     return "/".join(parts)
 
 
@@ -206,9 +220,9 @@ def _http(url: str, limit: int) -> bytes:
     except urllib.error.HTTPError as exc:
         if exc.code == 404:
             raise FileNotFoundError(url) from None
-        raise LibraryError(f"The library answered {exc.code} for {url}.") from None
+        raise LibraryError(_("The library answered {code} for {url}.", code=str(exc.code), url=url)) from None
     except (OSError, ValueError) as exc:
-        raise OfflineError(f"The library couldn't be reached ({getattr(exc, 'reason', exc)}).") from None
+        raise OfflineError(_("The library couldn't be reached ({why}).", why=str(getattr(exc, "reason", exc)))) from None
 
 
 def read(source: str, rel: str, limit: int = 20_000_000) -> bytes:
@@ -231,7 +245,7 @@ def read(source: str, rel: str, limit: int = 20_000_000) -> bytes:
         return _http(source.rstrip("/") + "/" + rel, limit)
     root = folder_of(source)
     if not os.path.isdir(root):
-        raise OfflineError(f"The library's folder isn't there (is its drive connected?): {root}")
+        raise OfflineError(_("The library's folder isn't there (is its drive connected?): {path}", path=root))
     with open(os.path.join(root, *rel.split("/")), "rb") as fh:
         return fh.read(limit + 1)
 
@@ -249,7 +263,7 @@ def _raw(repo: str, ref: str | None, rel: str, limit: int) -> bytes:
 def _read_through_gh(repo: str, ref: str | None, rel: str, limit: int) -> bytes:
     got = gh_api([f"repos/{repo}/contents/{rel}" + (f"?ref={urllib.parse.quote(ref)}" if ref else "")])
     if not isinstance(got, dict):
-        raise LibraryError(f"{rel} in the library is a folder, not a file.")
+        raise LibraryError(_("{path} in the library is a folder, not a file.", path=rel))
     if got.get("content") is None and got.get("download_url"):   # (a file over 1 MB)
         return _http(got["download_url"], limit)
     return base64.b64decode(got.get("content") or "")
@@ -302,9 +316,9 @@ def parse_index(raw: bytes) -> dict:
     try:
         data = json.loads(raw.decode("utf-8"))
     except (ValueError, UnicodeDecodeError):
-        raise LibraryError("The library's list (index.json) can't be read.") from None
+        raise LibraryError(_("The library's list (index.json) can't be read.")) from None
     if not isinstance(data, dict):
-        raise LibraryError("The library's list (index.json) can't be read.")
+        raise LibraryError(_("The library's list (index.json) can't be read."))
     items = [n for n in (normalise(j) for j in data.get("journals") or []) if n]
     return {"format": data.get("format", 1), "generated": data.get("generated", ""), "journals": items}
 
@@ -374,9 +388,16 @@ def _root(cache: str | None) -> str:
 def _write_atomic(path: str, data: bytes) -> None:
     os.makedirs(os.path.dirname(path), exist_ok=True)
     fd, tmp = tempfile.mkstemp(prefix=".tmp-", dir=os.path.dirname(path))
-    with os.fdopen(fd, "wb") as fh:
-        fh.write(data)
-    os.replace(tmp, path)
+    try:
+        with os.fdopen(fd, "wb") as fh:
+            fh.write(data)
+        (_kept.replace if _kept else os.replace)(tmp, path)   # (Windows: tried again while another app reads the file)
+    except BaseException:
+        try:
+            (_kept.remove if _kept else os.remove)(tmp)
+        except OSError:
+            pass
+        raise
 
 
 def _now() -> datetime.datetime:
@@ -567,25 +588,25 @@ def _download(entry: dict, source: str, cache: str | None) -> dict:
     try:
         data = read(source, entry["file"], MAX_FILE)
     except FileNotFoundError:
-        raise LibraryError(f"The library lists {entry['name']}, but its file isn't there.") from None
+        raise LibraryError(_("The library lists {name}, but its file isn't there.", name=entry["name"])) from None
     if len(data) > MAX_FILE:
-        raise LibraryError(f"{entry['name']}'s file is larger than a journal file may be; it wasn't used.")
+        raise LibraryError(_("{name}'s file is larger than a journal file may be; it wasn't used.", name=entry["name"]))
     if entry.get("sha256") and hashlib.sha256(data).hexdigest() != entry["sha256"]:
-        raise LibraryError(f"{entry['name']}'s file isn't the one the library's list describes (its checksum differs), "
-                           "so it wasn't used. Try again later.")
+        raise LibraryError(_("{name}'s file isn't the one the library's list describes (its checksum differs), "
+                             "so it wasn't used. Try again later.", name=entry["name"]))
     try:
         journal = json.loads(data.decode("utf-8"))
     except (ValueError, UnicodeDecodeError):
-        raise LibraryError(f"{entry['name']}'s file in the library isn't a journal file.") from None
+        raise LibraryError(_("{name}'s file in the library isn't a journal file.", name=entry["name"])) from None
     try:
         journalfile.check(journal, entry["file"])
     except journalfile.JournalFileError as exc:
-        raise LibraryError(f"{entry['name']}'s file in the library has problems, so it wasn't used: {exc}") from None
+        raise LibraryError(_("{name}'s file in the library has problems, so it wasn't used: {problems}", name=entry["name"], problems=str(exc))) from None
     if journal.get("id") != entry["id"]:
-        raise LibraryError(f"The library's file for {entry['name']} is for another journal ({journal.get('id')}).")
+        raise LibraryError(_("The library's file for {name} is for another journal ({id}).", name=entry["name"], id=str(journal.get("id"))))
     version = _version(journal.get("version"))
     if version != entry["version"]:
-        raise LibraryError(f"The library's file for {entry['name']} is version {version}, not {entry['version']} as listed.")
+        raise LibraryError(_("The library's file for {name} is version {version}, not {listed} as listed.", name=entry["name"], version=version, listed=entry["version"]))
     _write_atomic(os.path.join(_root(cache), "journals", _cached_name(entry["id"], version)), data)
     return journal
 
@@ -624,13 +645,13 @@ def fetch(ident: str, version=None, source: str = DEFAULT_SOURCE, cache: str | N
         if entry is None:
             if any(e["id"] == ident for e in entries):
                 newest = next(e for e in entries if e["id"] == ident)
-                raise LibraryError(f"The library no longer has version {major(version)} of {newest['name']}, "
-                                   f"only {newest['version']}.")
-            raise LibraryError(f"The library has no journal “{ident}”.")
+                raise LibraryError(_("The library no longer has version {major} of {name}, only {version}.",
+                                     major=str(major(version)), name=newest["name"], version=newest["version"]))
+            raise LibraryError(_("The library has no journal “{id}”.", id=ident))
         return _download(entry, source, cache)
     except OfflineError:
-        raise OfflineError(f"{name} isn't on this computer yet, and the library can't be reached: "
-                           "it needs a connection the first time it's used.") from None
+        raise OfflineError(_("{name} isn't on this computer yet, and the library can't be reached: "
+                             "it needs a connection the first time it's used.", name=name)) from None
 
 
 def resolve(ident: str, version=None, source: str = DEFAULT_SOURCE, cache: str | None = None, online: bool = True) -> dict:
@@ -649,8 +670,8 @@ def resolve(ident: str, version=None, source: str = DEFAULT_SOURCE, cache: str |
             out["missing"] = str(exc)
     else:
         entry = next((e for e in library_entries(cache, source) if e["id"] == ident), None)
-        out["missing"] = (f"{entry['name'] if entry else ident} isn't on this computer yet: "
-                          "it will be fetched when you're online.")
+        out["missing"] = _("{name} isn't on this computer yet: it will be fetched when you're online.",
+                           name=entry["name"] if entry else ident)
     if out["version"]:
         known = [e["version"] for e in library_entries(cache, source) if e["id"] == ident] + cached_versions(ident, cache)
         newest = pick(known)
@@ -705,7 +726,7 @@ def _item(j: dict, where: str, **extra) -> dict:
 
 
 WHERE_ORDER = {"built_in": 0, "fetched": 1, "mine": 2, "library": 3}
-BADGE = {"verified": "Verified", "community": "Community", "unverified": "Not checked"}
+BADGE = {"verified": N_("Verified"), "community": N_("Community"), "unverified": N_("Not checked")}   # (shown through _())
 
 
 def search(query: str, limit: int = 20, cache: str | None = None, source: str | None = None,
@@ -734,7 +755,7 @@ def search(query: str, limit: int = 20, cache: str | None = None, source: str | 
     for item in pool.values():
         r = _rank(item, query)
         if r is not None:
-            item["badge"] = BADGE.get(item["verified"], "")
+            item["badge"] = _(BADGE[item["verified"]]) if item["verified"] in BADGE else ""
             item["on_this_computer"] = item["where"] != "library"
             item.setdefault("needs", [])
             hits.append((r, 0 if item["verified"] == "verified" else 1, WHERE_ORDER[item["where"]], item["name"].lower(), item))
@@ -783,13 +804,13 @@ def share_by_pull_request(repo: str, journal: dict, dry_run: bool = False, check
     4 the journal file on it, 5 the pull request. If you already have one open for this journal,
     its file is updated instead. dry_run: only the reading steps run; the rest are returned as
     "planned". {"name", "pull_request": its address, "updated": bool, "branch", "planned": [...]}."""
-    errors, _ = journalfile.validate(journal)
+    errors, _warnings = journalfile.validate(journal)
     if errors:
-        raise LibraryError("The journal has problems to fix before it's shared: " + "; ".join(errors))
+        raise LibraryError(_("The journal has problems to fix before it's shared: {problems}", problems="; ".join(errors)))
     me = gh_api(["user"])
     login = me.get("login") if isinstance(me, dict) else None
     if not login:
-        raise LibraryError("GitHub's tool isn't signed in: run “gh auth login” in a terminal.")
+        raise LibraryError(_("GitHub's tool isn't signed in: run “gh auth login” in a terminal."))
     owner, name = repo.split("/", 1)
     j = for_library(journal, login)
     data = journalfile.dumps(j).encode("utf-8")
@@ -820,7 +841,7 @@ def share_by_pull_request(repo: str, journal: dict, dry_run: bool = False, check
     # Your copy of the library (fork), made once and brought up to date
     write(["--method", "POST", f"repos/{repo}/forks"])
     if not dry_run:
-        for _ in range(30):
+        for _attempt in range(30):
             try:
                 gh_api([f"repos/{fork}"])
                 break
@@ -828,7 +849,7 @@ def share_by_pull_request(repo: str, journal: dict, dry_run: bool = False, check
                 import time
                 time.sleep(2)
         else:
-            raise LibraryError("GitHub is still making your copy of the library; try Share again in a minute.")
+            raise LibraryError(_("GitHub is still making your copy of the library; try Share again in a minute."))
         try:
             write(["--method", "POST", f"repos/{fork}/merge-upstream"], {"branch": "main"})
         except LibraryError:
@@ -872,7 +893,7 @@ def write(source: str, rel: str, data: bytes, message: str) -> None:
     rel = safe(rel)
     k = kind_of(source)
     if k == "web":
-        raise LibraryError("A library on the web can only be read. Share to a folder or a GitHub repository.")
+        raise LibraryError(_("A library on the web can only be read. Share to a folder or a GitHub repository."))
     if k == "github":
         repo, ref = github_of(source)
         sha = _sha_on_github(repo, rel, ref)
@@ -882,7 +903,7 @@ def write(source: str, rel: str, data: bytes, message: str) -> None:
         return
     root = folder_of(source)
     if not os.path.isdir(root):
-        raise LibraryError(f"The library's folder isn't there: {root}")
+        raise LibraryError(_("The library's folder isn't there: {path}", path=root))
     _write_atomic(os.path.join(root, *rel.split("/")), data)
 
 
@@ -899,9 +920,9 @@ def share(source: str, journal: dict, app: str = "prose", dry_run: bool = False,
             got = share_by_pull_request(repo, journal, dry_run=dry_run, app=app, checked=checked)
             return {"name": journal["name"], "where": where, "pull_request": got["pull_request"], "updated": got["updated"],
                     "planned": got["planned"]}
-    errors, _ = journalfile.validate(journal)
+    errors, _warnings = journalfile.validate(journal)
     if errors:
-        raise LibraryError("The journal has problems to fix before it's shared: " + "; ".join(errors))
+        raise LibraryError(_("The journal has problems to fix before it's shared: {problems}", problems="; ".join(errors)))
     rel = f"journals/{journal['id']}.json"
     if dry_run:
         return {"name": journal["name"], "where": where, "planned": [["write", rel], ["write", "index.json"]]}

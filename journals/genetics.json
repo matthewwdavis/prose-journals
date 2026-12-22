@@ -2,7 +2,7 @@
  "format": 1,
  "id": "genetics",
  "name": "Genetics",
- "version": "1.1.0",
+ "version": "1.2.0",
  "kind": "journal",
  "publisher": "Genetics Society of America",
  "issn": {
@@ -58,7 +58,7 @@
   },
   "evidence": [
    "(GENETICS and G3: \"Figure S1\", their guidelines' citation example, though the files are named",
-   "\"Supplementary Figure 1\": Matthew's decision, 2026-11-16)"
+   "\"Supplementary Figure 1\": house choice, 2026-11-16)"
   ]
  },
  "legends": {
@@ -166,7 +166,11 @@
    "mL": "mL",
    "uL": "µL",
    "L": "L"
-  }
+  },
+  "ordinal": "line",
+  "evidence": [
+   "(ordinals: on the line, \"21st\": its print, PMC JATS body text of typeset open-access articles, 2026-11-22: raised 3 vs on the line 146, at most 3 a article, in 72 articles; e.g. PMC12118350, PMC12341879; its author pages don't say)"
+  ]
  },
  "house_style_from": {
   "p": "print",
@@ -177,7 +181,8 @@
   "thousands": "stated",
   "percent": "stated",
   "celsius": "print",
-  "units": "print"
+  "units": "print",
+  "ordinal": "print"
  },
  "abbreviations": {
   "abstract": "none"
@@ -957,7 +962,7 @@
    }
   },
   "differs_from_prose": [
-   "Supplementary names: the page asks for files named 'Supplementary Figure 1, Supplementary Table 1, Supplementary File 1' and in the same list says the citation 'must match the file name. Example: See Figure S1.' Decided (Matthew, 2026-11-16): prose writes 'Figure S1' (GENETICS and G3)."
+   "Supplementary names: the page asks for files named 'Supplementary Figure 1, Supplementary Table 1, Supplementary File 1' and in the same list says the citation 'must match the file name. Example: See Figure S1.' Decided (2026-11-16): prose writes 'Figure S1' (GENETICS and G3)."
   ],
   "unconfirmed": []
  }
